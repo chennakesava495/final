@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Logistics Dashboard</title>
+    <link rel="stylesheet" href="final.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h2>Smart Logistics</h2>
+            <div class="metric green">
+                <p>Total Shipments</p>
+                <h1 id="total">0</h1>
+            </div>
+            <div class="metric blue">
+                <p>In Transit</p>
+                <h1 id="transit">0</h1>
+            </div>
+            <div class="metric green">
+                <p>Completed</p>
+                <h1 id="completed">0</h1>
+            </div>
+            <div class="metric red">
+                <p>Alerts</p>
+                <h1 id="alerts">0</h1>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD -->
+        <div class="main" id="dashboardPage">
+            <div class="topbar">
+                Smart Logistics & Supply Chain Tracking
+            </div>
+
+            <!-- MAP + SENSOR BLOCKS -->
+            <div class="map-sensor-row">
+                <div class="mapbox">
+                    <iframe id="mapFrame"></iframe>
+                </div>
+
+                <div class="sensor-blocks">
+                    <div class="sensor-card temp">
+                        Temperature<br><b id="temp2">--</b>
+                    </div>
+                    <div class="sensor-card hum">
+                        Humidity<br><b id="hum2">--</b>
+                    </div>
+                    <div class="sensor-card press">
+                        Pressure<br><b id="press2">--</b>
+                    </div>
+                    <div class="sensor-card fire">
+                        Fire<br><b id="fire2">--</b>
+                    </div>
+
+                    <!-- 🔥 GAS SENSOR (REPLACED UV) -->
+                    <div class="sensor-card gas">
+                        Gas Level<br><b id="gas2">--</b>
+                    </div>
+
+                    <div class="sensor-card vib">
+                        Vibration<br><b id="vib2">--</b>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THRESHOLDS -->
+            <div class="analytics">
+                <h3>Alert Threshold Settings</h3>
+                <label>Temp (°C)
+                    <input type="number" id="thTemp" value="40">
+                </label>
+
+                <label>Humidity (%)
+                    <input type="number" id="thHum" value="85">
+                </label>
+
+                <label>Pressure (hPa)
+                    <input type="number" id="thPressure" value="980">
+                </label>
+
+                <!-- 🔥 GAS THRESHOLD -->
+                <label>Gas Level (%)
+                    <input type="number" id="thGas" value="40">
+                </label>
+
+                <label>Vibration
+                    <select id="thVib">
+                        <option value="High">High</option>
+                        <option value="Normal">Normal</option>
+                    </select>
+                </label>
+            </div>
+
+            <!-- ALERT TABLE -->
+            <div class="analytics">
+                <h3>Shipment Alerts & Analytics</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>ID</th>
+                            <th>Temp</th>
+                            <th>Hum</th>
+                            <th>Pressure</th>
+                            <th>Fire</th>
+                            <th>Gas</th>
+                            <th>Vibration</th>
+                            <th>Status</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alertTable">
+                        <tr>
+                            <td colspan="10" style="text-align:center;color:#999;">
+                                No alerts yet
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SHIPMENTS -->
+            <div class="bottom">
+                <div class="list">
+                    <h3>Shipments</h3>
+                    <div id="shipmentList"></div>
+                </div>
+                <div class="shipment">
+                    <h3>Shipment Details</h3>
+                    <p>ID: <span id="sid">--</span></p>
+                    <p>Location: <span id="loc">--</span></p>
+                    <p>Status: <span id="status">--</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRAPH PAGE -->
+        <div id="graphPage" style="display:none; padding:20px; background:#ffffff;">
+            <button onclick="backToDashboard()" style="margin-bottom:10px;"> ← Back </button>
+            <h2 id="graphTitle" style="margin-bottom:15px;"></h2>
+            <div style="width:100%; height:400px;">
+                <canvas id="graphCanvas"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  width: 260px;
+  background: #1f2937;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.metric {
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.metric h1 {
+  font-size: 30px;
+}
+
+.green { background: linear-gradient(135deg,#22c55e,#16a34a); }
+.blue  { background: linear-gradient(135deg,#3b82f6,#2563eb); }
+.red   { background: linear-gradient(135deg,#ef4444,#b91c1c); }
+
+/* ================= MAIN ================= */
+
+.main {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.topbar {
+  background: #111827;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* ================= MAP + SENSOR ================= */
+
+.map-sensor-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+/* MAP */
+.mapbox {
+  width: 50%;
+}
+
+.mapbox iframe {
+  width: 100%;
+  height: 300px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* SENSOR BLOCKS */
+.sensor-blocks {
+  width: 50%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.sensor-card {
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+}
+
+.sensor-card b {
+  font-size: 22px;
+}
+
+/* SENSOR COLORS */
+.temp  { background: linear-gradient(135deg,#fb7185,#be123c); }
+.hum   { background: linear-gradient(135deg,#60a5fa,#1d4ed8); }
+.press { background: linear-gradient(135deg,#34d399,#047857); }
+.fire  { background: linear-gradient(135deg,#f87171,#7f1d1d); }
+
+/* 🔥 GAS SENSOR (REPLACED UV) */
+.gas   { background: linear-gradient(135deg,#fb923c,#c2410c); }
+
+.vib   { background: linear-gradient(135deg,#c084fc,#6b21a8); }
+
+/* ================= ANALYTICS ================= */
+
+.analytics {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.analytics table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.analytics th,
+.analytics td {
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+/* ================= BOTTOM ================= */
+
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.list,
+.shipment {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.shipment-item {
+  padding: 10px;
+  background: #e5e7eb;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+
+  .sidebar {
+    width: 220px;
+    padding: 15px;
+  }
+
+  .metric h1 {
+    font-size: 26px;
+  }
+
+  .mapbox iframe {
+    height: 260px;
+  }
+
+  .sensor-card b {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .app {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+  }
+
+  .metric {
+    flex: 1;
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  .main {
+    padding: 12px;
+  }
+
+  .map-sensor-row {
+    flex-direction: column;
+  }
+
+  .mapbox,
+  .sensor-blocks {
+    width: 100%;
+  }
+
+  .mapbox iframe {
+    height: 240px;
+  }
+
+  .sensor-blocks {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .sidebar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar h2 {
+    font-size: 18px;
+  }
+
+  .metric h1 {
+    font-size: 22px;
+  }
+
+  .topbar {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .sensor-blocks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sensor-card {
+    padding: 15px;
+  }
+
+  .sensor-card b {
+    font-size: 18px;
+  }
+
+  .analytics th,
+  .analytics td {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .shipment-item {
+    font-size: 13px;
+  }
+}
+
+/* ==================================================
+   GRAPH PAGE
+   ================================================== */
+
+#graphPage {
+  display: none;
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  padding: 15px;
+  background: #f4f6fb;
+}
+
+#graphTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+#graphPage > div {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  min-height: 400px;
+}
+
+#graphCanvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#graphPage button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+#graphPage button:hover {
+  background: #1e40af;
+}
+
+@media (max-width: 1024px) {
+  #graphPage {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+}
+
+@media (max-width: 768px) {
+  #graphPage {
+    margin-left: 0;
+    width: 100%;
+  }
+}
